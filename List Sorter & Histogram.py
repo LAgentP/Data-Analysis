@@ -2,10 +2,8 @@ import random as rd
 import tkinter as tk
 
 # We generate a test list with j elements
-j=200
-test_list=[]
-for i in range(j):
-    test_list.append(rd.randint(0,100))
+list_size = 100
+test_list = [rd.randint(0,100) for i in range (list_size)]
 
 
 # Sorting algorythm (extremely inneficient btw), to order the list in ascending/descending order
@@ -13,15 +11,19 @@ def list_sorter(list, ascending = True):
     i=0
     iteration_counter = 0
     while i != len(list)-1:
+        if i<0:
+            i=0
+
         if list[i]>list[i+1] and ascending==True:
             list[i], list[i+1] = list[i+1], list[i]
-            i = 0
+            i -= 1
         elif list[i]<list[i+1] and ascending==False:
             list[i], list[i+1] = list[i+1], list[i]
-            i = 0
+            i -= 1
         else:
             i += 1
         iteration_counter += 1
+    return iteration_counter
 
 # Sorting algorythm to split a list into multiple smaller lists
 def histogram_sorter(list):
@@ -52,11 +54,13 @@ def histogram_maker(list):
 
     print(f"The histogram should contain {histogram_sorter.bars_needed} bars")
 
-    main_frame.grid_rowconfigure(0, weight=1)
+    main_frame.grid_rowconfigure(0, weight=1, uniform=1)
     for i in range(histogram_sorter.bars_needed):
-        main_frame.grid_columnconfigure(i, weight=1)
-        text = tk.Label(main_frame, bg="white", anchor="s", height = histogram_sorter.histogram_length[i]+1)
-        text.grid(row=0, column=i, sticky='ews', padx=1)
+        main_frame.grid_columnconfigure(i, weight=1, uniform=1)
+
+        if histogram_sorter.histogram_length[i]!=0:
+            text = tk.Label(main_frame, bg="white", anchor="s", height = histogram_sorter.histogram_length[i] + 1)
+            text.grid(row=0, column=i, sticky='ews', padx=1)
 
 ##########################################
 
@@ -64,6 +68,7 @@ fen = tk.Tk()
 fen.title("Histogram Viewer")
 fen.geometry("600x300")
 fen.configure(bg="red", padx=20, pady=20)
+fen.attributes("-fullscreen", False)
 
 main_frame = tk.Frame(fen, bg="green", padx=10, pady=10)
 main_frame.pack(expand=True,fill="both")
@@ -75,9 +80,3 @@ main_frame.pack(expand=True,fill="both")
 histogram_maker(test_list)
 
 fen.mainloop()
-
-
-
-
-
-
